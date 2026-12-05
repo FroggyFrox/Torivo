@@ -1,39 +1,55 @@
 <!doctype html>
 <html lang="pl">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="KartSense AI. Porównaj okrążenia, zobacz straty na torze i prześledź analizę telemetrii.">
-<title>KartSense AI — analiza sesji</title>
-<link rel="stylesheet" href="./styles.css">
-
-<header class="masthead"><div class="brand"><i class="brand-mark" aria-hidden="true"></i>KartSense<span>AI</span></div><div class="demo"><small>Dane demonstracyjne</small><button class="primary" id="demo">Odtwórz demo</button></div></header>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Torivo. Wyprzedź samego siebie. Interaktywny prototyp analizy przejazdu i wirtualnego inżyniera wyścigowego.">
+<title>Torivo — Wyprzedź samego siebie</title>
+<link rel="icon" href="./assets/torivo.png"><link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<aside class="sidebar">
+<a class="brand" href="#start" aria-label="Torivo — start"><img src="./assets/torivo.png" alt="Torivo"></a>
+<p class="tagline">Wyprzedź samego siebie.</p>
+<nav aria-label="Menu aplikacji">
+<button data-view="start" aria-current="page"><span aria-hidden="true">⌂</span>Start</button>
+<button data-view="sessions"><span aria-hidden="true">◉</span>Sesje</button>
+<button data-view="coach"><span aria-hidden="true">✦</span>Trener AI</button>
+<button data-view="ranking"><span aria-hidden="true">▥</span>Ranking</button>
+<button data-view="passport"><span aria-hidden="true">◎</span>Paszport opon</button>
+<button data-view="settings"><span aria-hidden="true">⚙</span>Ustawienia</button>
+</nav>
+<div class="sidebar-bottom"><span class="avatar">PG</span><div><b>Kierowca demo</b><small>Pro · wszystkie dyscypliny</small></div></div>
+</aside>
+<div class="shell">
+<header class="topbar"><p>Twoje centrum treningowe</p><div class="top-actions"><span class="demo-label">Interaktywne demo</span><button id="tour">Prezentacja</button></div></header>
 <main>
-<div class="top"><div><p id="venue" class="eyebrow">Karting · Tor Północny</p><h1 id="title">Raport sesji</h1><p class="muted">10 min treningu · 8 okrążeń · Suchy tor</p></div><label class="picker">Dyscyplina
-<select id="discipline"><option value="kart">Karting</option><option value="auto">Samochód</option><option value="moto">Motocykl</option><option value="cross">Motocross</option></select>
-</label></div>
-<nav aria-label="Widoki prototypu"><button data-view="report" aria-pressed="true">Raport</button><button data-view="coach" aria-pressed="false">Trener AI</button><button data-view="progress" aria-pressed="false">Postępy</button><button data-view="data" aria-pressed="false">Architektura</button></nav>
-<section id="report" class="grid">
-<article class="card map"><div class="row"><h2>Porównanie okrążeń</h2><div class="key"><span id="legend">Okrążenie 7</span><span>Rekord osobisty</span></div></div><canvas id="track" role="img" aria-label="Schemat toru kartingowego. Zakręt 4 leży w górnej prawej części toru. Dwa znaczniki pokazują pozycję porównywanych okrążeń w tym samym czasie."></canvas><div class="player"><button id="play">Odtwórz</button><input id="seek" type="range" min="0" max="47.82" step=".01" value="0" aria-label="Czas od początku okrążenia"><output id="clock">0,00 s</output></div></article>
-<aside class="stack"><article class="card"><div class="row"><h2>Czas okrążenia</h2><small id="record"></small></div><div class="time" id="lap-time">47,82 s</div><span class="delta" id="lap-delta">+0,46 s względem rekordu</span><div class="tabsline" aria-label="Wybór okrążenia"><button data-lap="6" aria-pressed="false">Okr. 6</button><button data-lap="7" aria-pressed="true">Okr. 7</button><button data-lap="8" aria-pressed="false">Okr. 8</button></div><div class="metrics" aria-label="Straty w sektorach"><button class="sector" data-sector="0" aria-pressed="false"><span>Sektor 1</span><b></b></button><button class="sector" data-sector="1" aria-pressed="true"><span>Sektor 2</span><b></b></button><button class="sector" data-sector="2" aria-pressed="false"><span>Sektor 3</span><b></b></button></div><div class="source"><small><span id="timing"></span></small></div></article>
-<article class="card"><h2 id="sector-title">Zakręt 4</h2><p id="sector-note"></p><div class="buttons"><button data-go="coach">Zobacz wskazówkę AI</button></div></article></aside>
+<div class="page-head"><div><p class="eyebrow" id="eyebrow">Każda sesja to krok do przodu</p><h1 id="page-title">Czas na Twój kolejny rekord.</h1></div><label class="discipline-label">Dyscyplina<select id="discipline"><option value="kart">Karting</option><option value="auto">Samochód</option><option value="moto">Motocykl</option><option value="cross">Motocross</option></select></label></div>
+<section id="start" class="view">
+<div class="overview-grid">
+<article class="hero">
+<div class="hero-copy"><span class="pill">Ostatnia sesja</span><h2 id="home-track"></h2><p id="home-context"></p><div class="hero-time"><strong id="home-best"></strong><small>Najlepsze okrążenie</small></div><button class="primary" data-go="sessions">Zobacz analizę sesji</button></div>
+<div class="track-art"><canvas id="home-map" role="img" aria-label="Schemat toru demonstracyjnego"></canvas><span class="map-caption">Ślad demonstracyjny</span></div>
+</article>
+<article class="card record-card"><span class="eyebrow">Następny trening</span><h2>Nowa sesja</h2><p>Uzupełnij kontekst przejazdu, żeby porównać wyniki w podobnych warunkach.</p><button id="new-session" class="primary">Rozpocznij sesję demo</button><small>Nagrywanie jest symulowane.</small></article>
+</div>
+<div class="stats"><article><small>Najlepszy czas</small><strong id="stat-best"></strong><span>W tej sesji</span></article><article><small>Do punktu odniesienia</small><strong id="stat-gap"></strong><span id="stat-reference"></span></article><article><small>Okrążenia</small><strong>3</strong><span>Gotowe do porównania</span></article><article><small>Paszport opon</small><strong>6 / 10</strong><span>Potwierdzone sesje demo</span></article></div>
+<div class="two-col"><article class="card"><div class="card-head"><h2>Skup się na jednym sektorze</h2><span class="ai-label">Trener AI · demo</span></div><p id="home-tip"></p><button data-go="coach" class="text-button">Otwórz wskazówki</button></article><article class="card"><h2>Twój rytm treningu</h2><p>Buduj postęp przez powtarzalność przejazdów.</p><div class="progress-chart" id="progress-chart" aria-label="Historia najlepszych czasów"></div></article></div>
 </section>
-<section id="coach" class="grid" hidden>
-<article class="card"><div class="row"><h2>Jedna rzecz do przećwiczenia</h2><span class="badge">Wygenerowane przez AI · demo</span></div><p id="coach-note" class="callout"></p><div class="buttons"><button data-answer="evidence">Skąd ten wniosek?</button><button data-answer="measure">Jak sprawdzić postęp?</button></div><p id="answer" class="answer muted" aria-live="polite"></p></article>
-<article class="card"><h2>Oceń wskazówkę</h2><div class="buttons"><button data-rate="yes" aria-pressed="false">Pomocna</button><button data-rate="no" aria-pressed="false">Niepomocna</button></div><p id="rating" class="answer muted" aria-live="polite"></p></article>
+<section id="sessions" class="view" hidden>
+<div class="session-toolbar"><div><b id="session-track"></b><small id="session-context"></small></div><div class="button-row"><button id="csv">Eksport CSV</button><button id="gpx">Eksport GPX</button></div></div>
+<div class="analysis-grid"><article class="card map-card"><div class="card-head"><h2>Analiza toru</h2><span class="pill" id="lap-badge">Okrążenie 2</span></div><div class="map-wrap"><canvas id="track" role="img" aria-label="Animowane porównanie okrążenia ze wzorcem na schemacie toru"></canvas><div class="map-readout"><small id="corner-name"></small><b id="corner-loss"></b></div></div><div class="legend"><span>Twój przejazd</span><span id="reference-label"></span></div><div class="playback"><button id="play" class="primary">Odtwórz</button><input id="seek" type="range" min="0" max="50" value="0" step=".01" aria-label="Czas od początku okrążenia"><output id="clock">0,00 s</output></div></article>
+<aside class="card splits"><p class="eyebrow">Szczegóły okrążenia</p><strong id="lap-total" class="big-number"></strong><p id="lap-gap"></p><div class="button-row" id="laps" aria-label="Wybór okrążenia"></div><h2>Międzyczasy</h2><div id="sectors"></div><p id="reference-note" class="note"></p></aside></div>
+<article class="card comparison"><h2>Punkt odniesienia</h2><p id="benchmark-explanation"></p><div class="table-wrap"><table><caption class="sr-only">Czasy sektorów i pochodzenie wzorca</caption><thead><tr><th>Sektor</th><th>Wybrane okrążenie</th><th>Wzorzec</th><th>Pochodzenie wzorca</th></tr></thead><tbody id="benchmark-table"></tbody></table></div></article>
 </section>
-<section id="progress" class="grid" hidden>
-<article class="card"><h2>Najlepszy czas według sesji</h2><p id="trend" class="muted"></p><div class="chart" id="chart" aria-label="Najlepsze czasy z czterech sesji"></div><small>Słupki pokazują różnicę względem wspólnej podstawy czasowej.</small></article>
-<article class="card"><h2>Paszport opon</h2><p class="muted">4 z 10 potwierdzonych sesji</p><div class="stamps" aria-hidden="true"><span class="stamp filled">1</span><span class="stamp filled">2</span><span class="stamp filled">3</span><span class="stamp filled">4</span><span class="stamp">5</span><span class="stamp">6</span><span class="stamp">7</span><span class="stamp">8</span><span class="stamp">9</span><span class="stamp">10</span></div><p>Za 10 opon otrzymasz bezpłatną sesję na torze partnerskim.</p></article>
-</section>
-<section id="data" class="grid" hidden>
-<article class="card"><div class="row"><h2>Od przejazdu do raportu</h2><button id="flow-play">Animuj przepływ</button></div><ol class="flow" id="flow"><li class="step"><b>Telefon i tor</b> · czujniki ruchu, GPS i oficjalny pomiar czasu</li><li class="step"><b>Bufor telefonu i Kafka</b> · dane telefonu trafiają do API po sesji</li><li class="step"><b>Analiza w Pythonie</b> · czyszczenie sygnału, dopasowanie do mapy, podział na okrążenia</li><li class="step"><b>Modele analityczne</b> · wyliczenie różnic i lokalizacja strat</li><li class="step"><b>Trener AI</b> · wskazówka napisana na podstawie wyników analizy</li></ol><p id="flow-status" class="muted" aria-live="polite"></p></article>
-<article class="card"><h2>Dane na torze</h2><p class="callout"><span id="sensor"></span></p><details><summary>Magazyny danych</summary><p class="muted">InfluxDB przechowuje szeregi czasowe. Cloud Storage gromadzi surowe dane. PostgreSQL obsługuje konta i sesje. BigQuery służy analizie zbiorczej.</p></details></article>
-<article class="card scale-card"><div class="row"><h2>Scenariusze skalowania</h2><small>Założenia z architektury v2</small></div>
-<div class="buttons" aria-label="Scenariusz skali"><button data-scale="start" aria-pressed="true">Start</button><button data-scale="kart" aria-pressed="false">Karting w Polsce</button><button data-scale="multi" aria-pressed="false">Wiele dyscyplin</button></div>
-<div class="scale-metrics" aria-live="polite"><div><small>Aktywni miesięcznie</small><strong id="active-users"></strong></div><div><small>Tory partnerskie</small><strong id="partner-tracks"></strong></div><div><small>Koszt / użytkownika</small><strong id="unit-cost"></strong></div></div>
-<p class="muted">Statyczny interfejs można dostarczać przez CDN. Docelowo kolejka Kafka oddziela przyjmowanie telemetrii od usług analizy, które można skalować oddzielnie. Trener korzysta z gotowych wyników analizy.</p></article>
-</section>
-<footer>Prototyp KartSense AI · Przykładowe sesje i symulowana analiza · Koncepcja według Architektury IT KartSense AI v2</footer>
+<section id="coach" class="view" hidden><div class="coach-intro"><div><span class="ai-label">Wygenerowane przez AI · symulacja</span><h2>Twój wirtualny inżynier.</h2><p id="coach-context"></p></div><div class="coach-orb" aria-hidden="true">✦</div></div><div id="advice-list" class="advice-grid"></div><article class="card chat"><h2>Zapytaj o przejazd</h2><div class="button-row"><button data-question="source">Skąd ten wniosek?</button><button data-question="next">Co sprawdzić w kolejnej sesji?</button></div><p id="answer" aria-live="polite">Wybierz pytanie dotyczące analizowanej sesji.</p></article></section>
+<section id="ranking" class="view" hidden><div class="two-col"><article class="card"><div class="card-head"><h2 id="ranking-track"></h2><span class="pill">Ranking demo</span></div><div class="button-row"><button data-period="week" aria-pressed="true">Ten tydzień</button><button data-period="all" aria-pressed="false">Wszystkie sesje</button></div><div class="table-wrap"><table><caption class="sr-only">Ranking kierowców na wybranym torze</caption><thead><tr><th>Miejsce</th><th>Kierowca</th><th>Najlepszy czas</th></tr></thead><tbody id="ranking-body"></tbody></table></div><p id="ranking-note" class="note"></p></article><article class="card"><span class="eyebrow">Trenuj regularnie</span><h2>Liga Torivo</h2><p>Porównuj wyniki w tej samej dyscyplinie i klasie pojazdu.</p><label class="toggle"><input id="ranking-consent" type="checkbox">Publikuj mój pseudonim i wynik w rankingu demo</label><p class="note">Ustawienie zapisuje się lokalnie w tej przeglądarce.</p></article></div></section>
+<section id="passport" class="view" hidden><div class="two-col"><article class="card passport-card"><p class="eyebrow">Twoje wizyty na torze</p><h2>Paszport opon</h2><strong class="big-number">6 <span>/ 10</span></strong><div id="stamps" class="stamps" aria-label="6 z 10 potwierdzonych sesji"></div><p>Jeszcze 4 potwierdzone sesje do bezpłatnego przejazdu u partnera.</p><small>Złota opona za nowy tor · specjalna za nową dyscyplinę.</small></article><article class="card"><h2>Jeden link. Wspólny postęp.</h2><p>Po pierwszej potwierdzonej sesji znajomego oboje otrzymacie miesiąc Pro. Trzy skuteczne polecenia dają Ci przejazd u partnera.</p><div class="referral"><label>Twój kod demo<input readonly value="TORIVO-DEMO-PG" id="referral-code"></label><button id="copy-code">Kopiuj kod</button></div><p id="copy-state" role="status"></p><small>Limit 12 darmowych miesięcy rocznie. Nagrody w tym widoku są demonstracyjne.</small></article></div></section>
+<section id="settings" class="view" hidden><div class="two-col"><article class="card"><h2>Twoje dane</h2><label class="toggle"><input id="training-objection" type="checkbox">Sprzeciwiam się użyciu moich danych do trenowania modeli</label><p class="note">W demonstracji zapisujemy tę preferencję wyłącznie w przeglądarce.</p><div class="button-row"><button id="export-all">Pobierz sesje CSV</button><button id="reset-local">Wyczyść preferencje demo</button></div><p id="settings-state" role="status"></p></article><article class="card"><h2>Plany Torivo</h2><div class="plan-row"><span>Free<small>Czasy, ranking, paszport</small></span><b>0 zł</b></div><div class="plan-row"><span>Pro Karting<small>Trener i analiza linii</small></span><b>29 zł / mies.</b></div><div class="plan-row"><span>Pro Track<small>Auto, moto i cross</small></span><b>49 zł / mies.</b></div><small>Ceny z dokumentu są założeniami projektu.</small></article></div>
+<details class="card architecture"><summary>Architektura i założenia projektu</summary><p>MVP w Google Cloud, region Warszawa. Telefon buforuje dane, a po sesji wysyła je przez API. Model językowy otrzymuje gotowe wyniki analizy.</p><button id="pipeline-play">Animuj przepływ danych</button><ol id="pipeline"></ol><p id="pipeline-state" role="status"></p><p class="note">Cloud Pub/Sub na etapie MVP. Kafka jako opcja przy dużej skali. InfluxDB — szeregi czasowe, Cloud Storage — dane surowe, PostgreSQL — konta i sesje, BigQuery — analityka.</p><h3>Eksperyment z trenerem</h3><p>4–6 tygodni, co najmniej 200 nowych kierowców na 2–3 torach. Losowy podział na grupy przez Firebase Remote Config. Progi z dokumentu to poprawa ≥ 0,5 s do czwartej sesji, retencja D30 ≥ 35% wszystkich uczestników lub ≥ 65% wracających na tor oraz otwieralność raportów ≥ 80%.</p></details></section>
+<footer>Torivo · Dane, tory i analiza są demonstracyjne. Wzorzec linii jest schematyczny.</footer>
 </main>
+</div>
+<dialog id="session-dialog"><form id="session-form"><div class="card-head"><h2>Przygotuj sesję</h2><button type="button" id="close-session" aria-label="Zamknij okno">✕</button></div><label>Tor<input id="track-input" required maxlength="60"></label><label>Pojazd<input id="vehicle-input" required maxlength="60"></label><label>Warunki<select id="weather-input"><option>Suchy asfalt</option><option>Mokry asfalt</option></select></label><p id="record-state" role="status">Symulacja odtwarza gotowy zestaw danych dla wybranej dyscypliny.</p><button type="submit" class="primary" id="record-button">Rozpocznij symulację</button></form></dialog>
+<div id="toast" role="status"></div>
 <script type="module" src="./app.js"></script>
-</html>
+</body></html>
